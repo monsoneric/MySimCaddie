@@ -273,13 +273,13 @@ public sealed class ProfileRunner
 
                 if (connected && minimize)
                 {
-                    var proc = AutoClicker.ProcessNameOfWindow(step.AutoClick2Window);
-                    var hwnd = proc is null ? IntPtr.Zero : WindowPlacer.FindMainWindow(proc);
+                    var connectorProc = AutoClicker.ProcessNameOfWindow(step.AutoClick2Window);
+                    var hwnd = connectorProc is null ? IntPtr.Zero : WindowPlacer.FindMainWindow(connectorProc);
                     if (hwnd != IntPtr.Zero)
                     {
                         Native.ShowWindow(hwnd, Native.SW_SHOWMINNOACTIVE);
-                        Log.Info($"Minimized {proc}");
-                        Report(_phase, $"Minimized {proc}", index, StepState.Done);
+                        Log.Info($"Minimized {connectorProc}");
+                        Report(_phase, $"Minimized {connectorProc}", index, StepState.Done);
                     }
                     else
                     {
