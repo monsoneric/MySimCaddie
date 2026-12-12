@@ -389,6 +389,7 @@ public static class Native
 
     public const uint GW_OWNER = 4;
     public const int SW_RESTORE = 9;
+    public const int SW_SHOWMINNOACTIVE = 7;
     public const int SW_MAXIMIZE = 3;
     public const int SW_SHOWNOACTIVATE = 4;
     public const uint SWP_NOZORDER = 0x0004;

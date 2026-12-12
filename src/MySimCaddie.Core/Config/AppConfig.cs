@@ -127,6 +127,9 @@ public sealed class Profile
     /// <summary>Put the previous primary display back when the session ends.</summary>
     public bool RestorePrimaryOnEnd { get; set; }
 
+    /// <summary>Minimize MySimCaddie once every step has started (Ctrl + Alt + H brings it back).</summary>
+    public bool MinimizeLauncher { get; set; }
+
     public List<LaunchStep> Steps { get; set; } = new();
 
     /// <summary>
@@ -160,6 +163,8 @@ public enum WindowMode
     Fill,
     /// <summary>Move to the target display, keeping the window's size.</summary>
     Move,
+    /// <summary>Minimize to the taskbar (it opens on the target display when restored).</summary>
+    Minimize,
 }
 
 public sealed class LaunchStep

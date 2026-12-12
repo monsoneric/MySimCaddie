@@ -62,11 +62,14 @@ public static class WindowPlacer
         switch (mode)
         {
             case WindowMode.Move:
+            case WindowMode.Minimize:
             {
                 Native.GetWindowRect(hwnd, out var r);
                 int w = Math.Min(r.Right - r.Left, work.Width), h = Math.Min(r.Bottom - r.Top, work.Height);
                 Native.SetWindowPos(hwnd, IntPtr.Zero, work.X + (work.Width - w) / 2, work.Y + (work.Height - h) / 2, w, h,
                     Native.SWP_NOZORDER | Native.SWP_NOACTIVATE | Native.SWP_SHOWWINDOW);
+                // Minimize after moving, so it comes back on the right display when restored.
+                if (mode == WindowMode.Minimize) Native.ShowWindow(hwnd, Native.SW_SHOWMINNOACTIVE);
                 break;
             }
             case WindowMode.Maximize:
@@ -84,10 +87,31 @@ public static class WindowPlacer
         }
     }
 
+    /// <summary>Waits for a program's main window and minimizes it without moving it.</summary>
+    public static async Task<bool> MinimizeAsync(string processName, TimeSpan timeout, CancellationToken ct)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+        while (DateTime.UtcNow < deadline)
+        {
+            var hwnd = FindMainWindow(processName);
+            if (hwnd != IntPtr.Zero)
+            {
+                await Task.Delay(800, ct); // let it finish opening, or it may restore itself
+                Native.ShowWindow(hwnd, Native.SW_SHOWMINNOACTIVE);
+                Log.Info($"Minimized {processName}");
+                return true;
+            }
+
+            await Task.Delay(400, ct);
+        }
+
+        Log.Warn($"No window found to minimize for {processName}");
+        return false;
+    }
+
     public static bool IsOnDisplay(IntPtr hwnd, DisplayInfo display) =>
         Native.MonitorFromWindow(hwnd, Native.MONITOR_DEFAULTTONEAREST) == display.HMonitor;
 
-    /// <summary>Largest visible, unowned, titled top-level window belonging to any process with this name.</summary>
     /// <summary>Brings a program's main window to the front (e.g. back into GSPro from the launcher).</summary>
     public static bool BringToFront(string processName)
     {
@@ -101,6 +125,7 @@ public static class WindowPlacer
         return Native.SetForegroundWindow(hwnd);
     }
 
+    /// <summary>Largest visible, unowned, titled top-level window belonging to any process with this name.</summary>
     public static IntPtr FindMainWindow(string processName)
     {
         var pids = ProcessTools.GetPids(processName);

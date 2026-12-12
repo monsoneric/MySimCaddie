@@ -288,6 +288,7 @@ public partial class MainWindow : Window
     {
         if (_sessionCts is not null) return;
         _sessionProfile = profile;
+        _minimizedForSession = false;
         _vm.GameName = profile.SessionProcess?.Trim() ?? "";
 
         _vm.Steps.Clear();
@@ -329,8 +330,18 @@ public partial class MainWindow : Window
         BringToFront();
     }
 
+    private bool _minimizedForSession;
+
     private void OnRunnerUpdate(RunnerUpdate u)
     {
+        // Scenario option: get out of the way once the game is up.
+        if (u.Phase == SessionPhase.Playing && !_minimizedForSession && _sessionProfile?.MinimizeLauncher == true)
+        {
+            _minimizedForSession = true;
+            Log.Info("Scenario says minimize MySimCaddie once started");
+            WindowState = WindowState.Minimized;
+        }
+
         _vm.SessionMessage = u.Message;
         _vm.SessionPhase = u.Phase switch
         {

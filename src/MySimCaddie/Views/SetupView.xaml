@@ -367,6 +367,8 @@
                                            Style="{StaticResource Hint}" Margin="170,0,0,4" />
                                 <CheckBox Content="Put the previous main display back when the round ends" IsChecked="{Binding RestorePrimaryOnEnd}"
                                           Margin="170,0,0,0" FontSize="15" />
+                                <CheckBox Content="Minimize MySimCaddie once everything has started (Ctrl + Alt + H brings it back)"
+                                          IsChecked="{Binding MinimizeLauncher}" Margin="170,8,0,0" FontSize="15" />
 
                                 <!-- Steps -->
                                 <TextBlock Text="Launch steps, in order" FontSize="21" FontWeight="SemiBold" Margin="0,26,0,2" />

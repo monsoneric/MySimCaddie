@@ -51,6 +51,7 @@ public static class SetupChoices
         new() { Value = WindowMode.Maximize, Text = "Maximize" },
         new() { Value = WindowMode.Fill, Text = "Fill screen (borderless)" },
         new() { Value = WindowMode.Move, Text = "Move, keep size" },
+        new() { Value = WindowMode.Minimize, Text = "Minimize" },
         new() { Value = WindowMode.None, Text = "Don't touch" },
     };
 
@@ -337,6 +338,9 @@ public sealed class ProfileEditVm : Observable
     private string _primaryDisplay = "";
     public string PrimaryDisplay { get => _primaryDisplay; set => Set(ref _primaryDisplay, value ?? ""); }
 
+    private bool _minimizeLauncher;
+    public bool MinimizeLauncher { get => _minimizeLauncher; set => Set(ref _minimizeLauncher, value); }
+
     private bool _restorePrimaryOnEnd;
     public bool RestorePrimaryOnEnd { get => _restorePrimaryOnEnd; set => Set(ref _restorePrimaryOnEnd, value); }
 
@@ -375,6 +379,7 @@ public sealed class ProfileEditVm : Observable
             AccentColor = p.AccentColor,
             PrimaryDisplay = p.PrimaryDisplay,
             RestorePrimaryOnEnd = p.RestorePrimaryOnEnd,
+            MinimizeLauncher = p.MinimizeLauncher,
             SessionProcess = p.SessionProcess,
         };
         vm._autoRun = autoRun;
@@ -393,6 +398,7 @@ public sealed class ProfileEditVm : Observable
             AccentColor = AccentColor,
             PrimaryDisplay = PrimaryDisplay,
             RestorePrimaryOnEnd = RestorePrimaryOnEnd,
+            MinimizeLauncher = MinimizeLauncher,
             SessionProcess = SessionProcess,
         };
         foreach (var id in AlsoCloseIds) copy.AlsoCloseIds.Add(id);
@@ -409,6 +415,7 @@ public sealed class ProfileEditVm : Observable
         AccentColor = AccentColor,
         PrimaryDisplay = PrimaryDisplay,
         RestorePrimaryOnEnd = RestorePrimaryOnEnd,
+        MinimizeLauncher = MinimizeLauncher,
         SessionProcess = SessionProcess.Trim().Replace(".exe", "", StringComparison.OrdinalIgnoreCase),
         SessionStartTimeoutSeconds = _sessionStartTimeoutSeconds,
         Steps = Steps.Where(s => !string.IsNullOrWhiteSpace(s.AppId)).Select(s => s.ToStep()).ToList(),

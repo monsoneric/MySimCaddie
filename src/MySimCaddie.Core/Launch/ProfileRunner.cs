@@ -205,7 +205,13 @@ public sealed class ProfileRunner
         var state = alreadyRunning ? StepState.Skipped : StepState.Done;
         var message = alreadyRunning ? $"{app.Name} was already running" : $"{app.Name} started";
 
-        if (!string.IsNullOrWhiteSpace(step.Display) && step.Window != WindowMode.None)
+        if (step.Window == WindowMode.Minimize && string.IsNullOrWhiteSpace(step.Display))
+        {
+            // Minimize with no display picked: leave it where it opens, just minimized.
+            if (await WindowPlacer.MinimizeAsync(waitName, TimeSpan.FromSeconds(Math.Max(5, step.WaitTimeoutSeconds)), ct))
+                message += " (minimized)";
+        }
+        else if (!string.IsNullOrWhiteSpace(step.Display) && step.Window != WindowMode.None)
         {
             var display = DisplayService.Resolve(_cfg, step.Display);
             if (display is null)
