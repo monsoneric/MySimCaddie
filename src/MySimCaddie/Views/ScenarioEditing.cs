@@ -179,6 +179,9 @@ public sealed class StepEditVm : Observable
     private string _autoClick2ThenOpen = "";
     public string AutoClick2ThenOpen { get => _autoClick2ThenOpen; set => Set(ref _autoClick2ThenOpen, value ?? ""); }
 
+    private bool _autoClick2Minimize;
+    public bool AutoClick2Minimize { get => _autoClick2Minimize; set => Set(ref _autoClick2Minimize, value); }
+
     private List<ReplayClick> _replayClicks = new();
     public List<ReplayClick> ReplayClicks
     {
@@ -244,6 +247,7 @@ public sealed class StepEditVm : Observable
         AutoClick2Button = s.AutoClick2Button,
         AutoClick2MoveTo = s.AutoClick2MoveTo,
         AutoClick2ThenOpen = s.AutoClick2ThenOpen,
+        AutoClick2Minimize = s.AutoClick2Minimize,
         ReplayClicks = s.ReplayClicks.Select(c => new ReplayClick { X = c.X, Y = c.Y, DelayMs = c.DelayMs }).ToList(),
         ReplayProcess = s.ReplayProcess,
     };
@@ -267,6 +271,7 @@ public sealed class StepEditVm : Observable
         AutoClick2Button = AutoClick2Button.Trim(),
         AutoClick2MoveTo = AutoClick2MoveTo,
         AutoClick2ThenOpen = AutoClick2ThenOpen.Trim(),
+        AutoClick2Minimize = AutoClick2Minimize,
         ReplayClicks = ReplayClicks.ToList(),
         ReplayProcess = ReplayProcess,
     };

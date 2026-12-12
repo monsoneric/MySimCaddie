@@ -265,8 +265,27 @@ public sealed class ProfileRunner
                 if (connected && !string.IsNullOrWhiteSpace(step.AutoClick2MoveTo))
                     await MoveSecondWindowAsync(index, step, ct);
 
-                if (connected && !string.IsNullOrWhiteSpace(step.AutoClick2ThenOpen))
+                bool minimize = step.AutoClick2Minimize
+                                || step.AutoClick2ThenOpen.Trim().Equals("minimize", StringComparison.OrdinalIgnoreCase);
+
+                if (connected && !string.IsNullOrWhiteSpace(step.AutoClick2ThenOpen) && !step.AutoClick2ThenOpen.Trim().Equals("minimize", StringComparison.OrdinalIgnoreCase))
                     await OpenThirdWindowAsync(index, step, ct);
+
+                if (connected && minimize)
+                {
+                    var proc = AutoClicker.ProcessNameOfWindow(step.AutoClick2Window);
+                    var hwnd = proc is null ? IntPtr.Zero : WindowPlacer.FindMainWindow(proc);
+                    if (hwnd != IntPtr.Zero)
+                    {
+                        Native.ShowWindow(hwnd, Native.SW_SHOWMINNOACTIVE);
+                        Log.Info($"Minimized {proc}");
+                        Report(_phase, $"Minimized {proc}", index, StepState.Done);
+                    }
+                    else
+                    {
+                        Log.Warn($"Couldn't find \"{step.AutoClick2Window}\" to minimize");
+                    }
+                }
             }
 
             if (step.ReplayClicks.Count == 0 || alreadyRunning) return;

@@ -221,6 +221,9 @@ public sealed class LaunchStep
     /// </summary>
     public string AutoClick2ThenOpen { get; set; } = "";
 
+    /// <summary>Once the second press is done (and any move/open), minimize that window, e.g. GSPro Connect.</summary>
+    public bool AutoClick2Minimize { get; set; }
+
     /// <summary>
     /// Clicks to replay in a program after start-up (and after the second press, if any), e.g. GSPro's menu buttons
     /// to open the driving range. Recorded in Setup.

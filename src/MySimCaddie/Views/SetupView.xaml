@@ -466,7 +466,10 @@
                                                                           SelectedValuePath="Value" SelectedValue="{Binding AutoClick2MoveTo}" Margin="0,0,12,6" />
                                                                 <TextBlock Text="and press" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource InkBrush}" />
                                                                 <TextBox Width="150" Height="38" FontSize="14" Text="{Binding AutoClick2ThenOpen, UpdateSourceTrigger=PropertyChanged}"
-                                                                         ToolTip="A button that opens another window, e.g. Open Visual Data. That window goes on the same display and stays there." Margin="0,0,0,6" />
+                                                                         ToolTip="A button that opens another window, e.g. Open Visual Data. That window goes on the same display and stays there. Leave empty for none." Margin="0,0,12,6" />
+                                                                <CheckBox Content="then minimize it" IsChecked="{Binding AutoClick2Minimize}" FontSize="14"
+                                                                          VerticalAlignment="Center" Margin="0,0,0,6"
+                                                                          ToolTip="Minimize that window (e.g. GSPro Connect) once it has connected" />
                                                             </WrapPanel>
                                                             <WrapPanel Margin="0,4,0,0">
                                                                 <TextBlock Text="Then click through its menu" FontSize="14" VerticalAlignment="Center" Margin="0,0,8,0" Foreground="{StaticResource InkBrush}" />

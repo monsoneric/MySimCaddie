@@ -289,6 +289,7 @@ public partial class MainWindow : Window
         if (_sessionCts is not null) return;
         _sessionProfile = profile;
         _minimizedForSession = false;
+        _sessionReachedPlaying = false;
         _vm.GameName = profile.SessionProcess?.Trim() ?? "";
 
         _vm.Steps.Clear();
@@ -327,15 +328,25 @@ public partial class MainWindow : Window
         _vm.IsSessionActive = false;
         RefreshAppChips();
         RefreshDisplayChips();
-        BringToFront();
+
+        // A scenario with no game to watch "finishes" as soon as it has started everything: if it asked to minimize
+        // MySimCaddie, stay minimized. When a watched game closes, the round is really over, so come back.
+        if (!(_minimizedForSession && !_sessionReachedPlaying)) BringToFront();
     }
 
     private bool _minimizedForSession;
+    private bool _sessionReachedPlaying;
 
     private void OnRunnerUpdate(RunnerUpdate u)
     {
+        if (u.Phase == SessionPhase.Playing) _sessionReachedPlaying = true;
+
         // Scenario option: get out of the way once the game is up.
-        if (u.Phase == SessionPhase.Playing && !_minimizedForSession && _sessionProfile?.MinimizeLauncher == true)
+        // Playing = the watched game is up. A scenario with no game to watch goes straight to Finished once
+        // everything has started, so that counts too (unless a step failed).
+        bool started = u.Phase == SessionPhase.Playing
+                       || (u.Phase == SessionPhase.Finished && !_vm.Steps.Any(s => s.State == StepState.Failed));
+        if (started && !_minimizedForSession && _sessionProfile?.MinimizeLauncher == true)
         {
             _minimizedForSession = true;
             Log.Info("Scenario says minimize MySimCaddie once started");

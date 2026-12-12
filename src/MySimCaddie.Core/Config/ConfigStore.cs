@@ -10,7 +10,7 @@ public static class ConfigStore
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "MySimCaddie");
 
     /// <summary>2 = GSPro auto-press + tile layout.</summary>
-    public const int CurrentVersion = 5;
+    public const int CurrentVersion = 6;
 
     public static string ConfigPath => Path.Combine(DataDirectory, "config.json");
 
@@ -119,6 +119,19 @@ public static class ConfigStore
                 if (step.AutoClick2Button.Equals(GsproPreset.ConnectButton, StringComparison.OrdinalIgnoreCase)
                     && string.IsNullOrWhiteSpace(step.AutoClick2ThenOpen))
                     step.AutoClick2ThenOpen = GsproPreset.VisualDataButton;
+            }
+        }
+
+        if (cfg.Version < 6)
+        {
+            // "Minimize" typed as a button to press meant: minimize the window.
+            foreach (var step in cfg.Profiles.SelectMany(p => p.Steps))
+            {
+                if (step.AutoClick2ThenOpen.Trim().Equals("minimize", StringComparison.OrdinalIgnoreCase))
+                {
+                    step.AutoClick2ThenOpen = "";
+                    step.AutoClick2Minimize = true;
+                }
             }
         }
 
