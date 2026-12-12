@@ -223,6 +223,20 @@
                                         <TextBlock Text="Setup" FontSize="17" Margin="10,0,0,0" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
+                                <Button Style="{StaticResource PillButton}" Margin="12,0,0,0" Click="Minimize_Click"
+                                        ToolTip="Minimize MySimCaddie to the taskbar (Ctrl + Alt + H brings it back)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE921;" FontSize="18" />
+                                        <TextBlock Text="Minimize" FontSize="17" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource PillButton}" Margin="12,0,0,0" Click="MinimizeAll_Click"
+                                        ToolTip="Minimize every window, MySimCaddie included, and show the Windows desktop">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE7F8;" FontSize="18" />
+                                        <TextBlock Text="Desktop" FontSize="17" Margin="10,0,0,0" VerticalAlignment="Center" />
+                                    </StackPanel>
+                                </Button>
                                 <Button x:Name="ExitButton" Style="{StaticResource PillButton}" Margin="12,0,0,0" Click="Exit_Click">
                                     <StackPanel Orientation="Horizontal">
                                         <TextBlock Style="{StaticResource Icon}" Text="&#xE7E8;" FontSize="18" />
@@ -280,6 +294,13 @@
                                         <TextBlock FontSize="18" Margin="10,0,0,0" VerticalAlignment="Center">
                                             <Run Text="Back to" /> <Run Text="{Binding GameName, Mode=OneWay}" />
                                         </TextBlock>
+                                    </StackPanel>
+                                </Button>
+                                <Button Style="{StaticResource PillButton}" Margin="12,0,0,0" Click="Minimize_Click"
+                                        ToolTip="Minimize MySimCaddie; the round keeps running (Ctrl + Alt + H brings it back)">
+                                    <StackPanel Orientation="Horizontal">
+                                        <TextBlock Style="{StaticResource Icon}" Text="&#xE921;" FontSize="18" />
+                                        <TextBlock Text="Minimize" FontSize="18" Margin="10,0,0,0" VerticalAlignment="Center" />
                                     </StackPanel>
                                 </Button>
                                 <Button Style="{StaticResource PillButton}" Margin="12,0,0,0" Click="HideSessionCard_Click"

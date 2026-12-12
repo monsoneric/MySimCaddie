@@ -490,6 +490,33 @@ public partial class MainWindow : Window
         WindowState = WindowState.Minimized;
     }
 
+    /// <summary>Minimizes MySimCaddie only; anything running (e.g. GSPro) keeps going.</summary>
+    private void Minimize_Click(object sender, RoutedEventArgs e)
+    {
+        Log.Info("Minimized");
+        WindowState = WindowState.Minimized;
+    }
+
+    /// <summary>Minimizes every window, like Windows + D, MySimCaddie included.</summary>
+    private void MinimizeAll_Click(object sender, RoutedEventArgs e)
+    {
+        Log.Info("Minimize all windows");
+        WindowState = WindowState.Minimized;
+        try
+        {
+            var shellType = Type.GetTypeFromProgID("Shell.Application");
+            if (shellType is not null)
+            {
+                dynamic shell = Activator.CreateInstance(shellType)!;
+                shell.MinimizeAll();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log.Error("Minimizing all windows failed", ex);
+        }
+    }
+
     private void ExitCancel_Click(object sender, RoutedEventArgs e)
     {
         _vm.IsExitPromptOpen = false;

@@ -89,6 +89,10 @@ Everything lives in `%APPDATA%\MySimCaddie\config.json`. Setup → **Open config
 - **`autoRunProfile`**: a profile id to start automatically when Windows signs in.
 - **Icons**: [Segoe Fluent Icons](https://learn.microsoft.com/windows/apps/design/style/segoe-fluent-icons-font) code points, for example `E7C1` (flag), `E714` (video) or `E8B7` (folder).
 
+## Minimizing
+
+**Minimize** (on the home screen and the round screen) puts MySimCaddie on the taskbar and leaves everything else as it is. **Desktop** minimizes every window, games included, like Windows + D. **Ctrl + Alt + H** or the taskbar icon brings MySimCaddie back.
+
 ## During a round
 
 The round screen has **Home screen**, which brings back the tiles and **Setup** without closing the game. A banner at the top shows the round is still running. **Back to GSPro** (named after the round's game) switches straight back into the game, and **Round status** shows the round screen again, where **End Session** is. The round screen has **Back to GSPro** too, and **Ctrl + Alt + H** brings MySimCaddie back from inside the game.
